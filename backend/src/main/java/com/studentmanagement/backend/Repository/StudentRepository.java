@@ -1,4 +1,4 @@
-package com.studentmanagement.backend.Repositry;
+package com.studentmanagement.backend.Repository;
 
 import com.studentmanagement.backend.Model.Student;
 import org.springframework.data.jpa.repository.JpaRepository;

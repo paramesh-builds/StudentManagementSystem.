@@ -1,11 +1,10 @@
-import React, { useEffect } from 'react'
-import { useState } from 'react'
+import React, {  useState } from 'react'
 import { addStudent } from '../Services/studentServices';
-import SuccessAlert from '../Component/Reusable componets/SuccessAlert';
-import ErrorAlert from '../Component/Reusable componets/ErrorAlert';
-import LoadingSpinner from '../Component/Reusable componets/LoadingSpinner';
+import SuccessAlert from '../Component/ReusableComponents/SuccessAlert';
+import ErrorAlert from '../Component/ReusableComponents/ErrorAlert';
+import LoadingSpinner from '../Component/ReusableComponents/LoadingSpinner';
 
-function AddStudent({students ,setStudents,refetch}) {
+function AddStudent({setStudents}) {
 
   const [newStudent, setNewStudent] = useState({
     studentName: "",
@@ -33,13 +32,13 @@ function AddStudent({students ,setStudents,refetch}) {
 
   function validateForm(){
     const newErrors = {};
-    const pattern = /^[A-Za-z ]+$/;
+    const namepattern = /^[A-Za-z]+([ '-][A-Za-z]+)*$/;
     const name =newStudent.studentName.trim();
     if(name.length < 3){
       newErrors.studentName =
             "Name must contain at least 3 characters.";
     }
-    else if(!pattern.test(name)){
+    else if(!namepattern.test(name)){
       newErrors.studentName =
               "Name can contain only letters and spaces.";
     }
@@ -75,27 +74,6 @@ function AddStudent({students ,setStudents,refetch}) {
     setSuccess("");
 
     try {
-      // const response = await fetch(
-      //   "http://localhost:8080/students",
-      //   {
-      //     method: "POST",
-      //     headers: {
-      //       "Content-Type": "application/json"
-      //     },
-      //     body: JSON.stringify(newStudent)
-      //   }
-      // );
-
-      // //getting the bad response like 505,404
-
-      // if (!response.ok) {
-      //     const errorData = await response.json();
-
-      //     throw new Error(
-      //         errorData.message || "Something went wrong"
-      //     );
-      // }
-
       //create the state for create studdent
       //backnednd may genrate the studentId and it returns the saved student
       const studentToSend = {
@@ -123,19 +101,12 @@ function AddStudent({students ,setStudents,refetch}) {
     finally {
       setLoading(false);
    }
-    //add student
-    // dummy data
-    // const studentToAdd={
-    //   studentId:studentId,
-    //  ...newStudent
-    // }
-
-    // setStudents([...students,studentToAdd]);
   }
 
 
   return (
     <div className='container mt-4'>
+      <h2>Add Student</h2>
       {error && <ErrorAlert message={error} />}
       {success && <SuccessAlert message={success}/>}
 

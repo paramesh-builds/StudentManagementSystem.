@@ -1,13 +1,12 @@
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { deleteStudent  as deleteStudentAPI} from '../Services/studentServices';
-import { useLocation } from 'react-router-dom';
-import SuccessAlert from '../Component/Reusable componets/SuccessAlert';
-import ErrorAlert from '../Component/Reusable componets/ErrorAlert';
-import LoadingSpinner from '../Component/Reusable componets/LoadingSpinner';
-import StudentTable from '../Component/Reusable componets/StudentTable';
+import SuccessAlert from '../Component/ReusableComponents/SuccessAlert';
+import ErrorAlert from '../Component/ReusableComponents/ErrorAlert';
+import LoadingSpinner from '../Component/ReusableComponents/LoadingSpinner';
+import StudentTable from '../Component/ReusableComponents/StudentTable';
 
-function Students({students,setStudents,refetch}) {
+function Students({students,setStudents}) {
     const navigate=useNavigate();
 
     const [searchTerm,setSearchTerm]=useState("");
@@ -21,7 +20,7 @@ function Students({students,setStudents,refetch}) {
     const [sortOption,setSortOption] = useState("default");
 
     const [currentPage , setCurrentPage] = useState(1);
-    const [pageSize,setPageSize] = useState(5);
+   
 
 
     const [updatesuccess, setUpadteSuccess] = useState(
@@ -118,7 +117,7 @@ function Students({students,setStudents,refetch}) {
     })
 
     //pagaination after sorting
-
+    const pageSize = 5;
     const totalPages = Math.max(
                             Math.ceil(sortedStudents.length / pageSize),
                             1
@@ -189,6 +188,7 @@ function Students({students,setStudents,refetch}) {
                           onDelete={setStudentToDelete}
                           deletingId={deletingId}
                           totalStudents={students.length}
+                          showActions={true}
                           />
             {studentToDelete && (
                 <div
@@ -253,29 +253,48 @@ function Students({students,setStudents,refetch}) {
                     </div>
                 </div>
             )}
-            <div className='pagination'>
-                <button onClick={()=>setCurrentPage(prev => prev -1) } className='btn btn-primary m-2'
-                        disabled={currentPage === 1}>
-                    Previous
-                </button> 
+            <div className="d-flex flex-column align-items-center gap-3 my-4">
 
-                {pages.map((page)=>(
-                    <button key={page} 
+                {/* Pagination buttons */}
+                <div className="d-flex flex-wrap justify-content-center align-items-center gap-2">
+
+                    <button
+                        onClick={() => setCurrentPage(prev => prev - 1)}
+                        className="btn btn-primary btn-sm"
+                        disabled={currentPage === 1}
+                    >
+                        Previous
+                    </button>
+
+                    {pages.map(page => (
+                        <button
+                            key={page}
                             className={`btn btn-sm rounded-circle ${
                                 currentPage === page ? 'btn-primary' : 'btn-light'
                             }`}
-                            onClick={()=>setCurrentPage(page)}>
-                        {page}
+                            onClick={() => setCurrentPage(page)}
+                        >
+                            {page}
+                        </button>
+                    ))}
+
+                    <button
+                        onClick={() => setCurrentPage(prev => prev + 1)}
+                        className="btn btn-primary btn-sm"
+                        disabled={currentPage === totalPages}
+                    >
+                        Next
                     </button>
-                ))}
-                <button onClick={()=>setCurrentPage(prev => prev +1)} className='btn btn-primary m-2'
-                        disabled={currentPage === totalPages}>
-                    Next
-                </button> <br />
 
-                <span>Page {currentPage} of {totalPages}</span>
+                </div>
 
-            </div>
+    {/* Page information */}
+    <span className="text-center">
+        Page {currentPage} of {totalPages}
+    </span>
+
+</div>
+
         </div>
     );
 }

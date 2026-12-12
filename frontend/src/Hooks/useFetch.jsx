@@ -21,12 +21,13 @@ function useFecth(fetchFunction) {
         finally{
             setLoading(false);
         }
+
     },[fetchFunction]);
 
     // Initial fetch and fetchFunction changes
     useEffect(()=>{
         fetchData();
-    },[fetchFunction]) //when url changes we need to fetch the new one
+    },[fetchData]) //when url changes we need to fetch the new one
     return {
         data,
         setData,

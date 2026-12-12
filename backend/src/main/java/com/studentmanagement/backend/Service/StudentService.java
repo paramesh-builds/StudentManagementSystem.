@@ -2,7 +2,8 @@ package com.studentmanagement.backend.Service;
 
 import com.studentmanagement.backend.Exception.StudentNotFoundException;
 import com.studentmanagement.backend.Model.Student;
-import com.studentmanagement.backend.Repositry.StudentRepository;
+import com.studentmanagement.backend.Repository.StudentRepository;
+
 import org.springframework.stereotype.Service;
 
 import java.util.List;

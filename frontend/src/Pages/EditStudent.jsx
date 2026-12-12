@@ -1,16 +1,11 @@
-import React from 'react'
-import { useState } from 'react';
-import { useParams } from 'react-router-dom';
-
-import { useNavigate } from "react-router-dom";
+import React, { useState } from 'react'
+import { useNavigate, useParams } from "react-router-dom";
 import { updateStudent as updatedStudentAPI} from '../Services/studentServices';
-import ErrorAlert from '../Component/Reusable componets/ErrorAlert';
-import LoadingSpinner from '../Component/Reusable componets/LoadingSpinner';
+import ErrorAlert from '../Component/ReusableComponents/ErrorAlert';
+import LoadingSpinner from '../Component/ReusableComponents/LoadingSpinner';
 
 
-// import STUDENTS_DATA from '../data/studentdata'; // no need when Lifting State 
-
-function EditStudent({students,setStudents,refetch}) {
+function EditStudent({students,setStudents}) {
     const navigate = useNavigate();
     const {sid}=useParams();
     const selectedStudent = students.find(s => String(s.studentId) === sid);
@@ -41,7 +36,7 @@ function EditStudent({students,setStudents,refetch}) {
 
     function validateForm(){
     const newErrors = {};
-    const pattern = /^[A-Za-z ]+$/;
+    const pattern = /^[A-Za-z]+([ '-][A-Za-z]+)*$/;
     const name =editstudent.studentName.trim();
     if(name.length < 3){
       newErrors.studentName =
@@ -136,6 +131,7 @@ function EditStudent({students,setStudents,refetch}) {
 
     return (
         <div>
+            <h1>Edit Student Details</h1>
             <form onSubmit={handleSubmit} noValidate>
                 {error && <ErrorAlert message={error}/>}
                 <div className='d-flex flex-column row-gap-1'>
