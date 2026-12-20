@@ -5,8 +5,11 @@ import SuccessAlert from '../Component/ReusableComponents/SuccessAlert';
 import ErrorAlert from '../Component/ReusableComponents/ErrorAlert';
 import LoadingSpinner from '../Component/ReusableComponents/LoadingSpinner';
 import StudentTable from '../Component/ReusableComponents/StudentTable';
+import { useOutletContext } from 'react-router-dom';
 
-function Students({students,setStudents}) {
+function Students() {
+    const {students , setStudents} = useOutletContext();
+    
     const navigate=useNavigate();
 
     const [searchTerm,setSearchTerm]=useState("");

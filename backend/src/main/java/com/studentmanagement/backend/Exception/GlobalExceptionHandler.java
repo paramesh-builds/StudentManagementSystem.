@@ -7,6 +7,7 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -14,10 +15,10 @@ import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import java.time.LocalDateTime;
 import java.util.HashMap;
-import java.util.Map;
 
 @RestControllerAdvice // it tellse to Spring boot This class handles exceptions from controllers globally.
 public class GlobalExceptionHandler {
+
     private static final Logger logger =
              LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
@@ -135,4 +136,36 @@ public class GlobalExceptionHandler {
                 , HttpStatus.CONFLICT
         );
     }
+
+    @ExceptionHandler(UsernameAlreadyExistsException.class)
+    public ResponseEntity<ApiError> handleUsernameAlreadyExistsException(HttpServletRequest request , UsernameAlreadyExistsException ex){
+        ApiError apiError = new ApiError(
+                LocalDateTime.now(),
+                HttpStatus.CONFLICT.value(),
+                HttpStatus.CONFLICT.getReasonPhrase(),
+                ex.getMessage(),
+                request.getRequestURI()
+        );
+        return new ResponseEntity<>(
+                apiError,
+                 HttpStatus.CONFLICT
+                );
+    }
+
+    @ExceptionHandler(BadCredentialsException.class)
+    public ResponseEntity<ApiError> handleBadCredentialsException(HttpServletRequest request){
+        String errormessage = "Invalid username or password";
+        ApiError apiError = new ApiError(
+                LocalDateTime.now(),
+                HttpStatus.UNAUTHORIZED.value(),
+                HttpStatus.UNAUTHORIZED.getReasonPhrase(),
+                errormessage,
+                request.getRequestURI()
+        );
+        return new ResponseEntity<>(
+                apiError,
+                HttpStatus.UNAUTHORIZED
+        );
+    }
+
 }

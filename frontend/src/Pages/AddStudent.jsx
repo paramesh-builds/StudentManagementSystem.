@@ -3,8 +3,11 @@ import { addStudent } from '../Services/studentServices';
 import SuccessAlert from '../Component/ReusableComponents/SuccessAlert';
 import ErrorAlert from '../Component/ReusableComponents/ErrorAlert';
 import LoadingSpinner from '../Component/ReusableComponents/LoadingSpinner';
+import { useOutletContext } from 'react-router-dom';
 
-function AddStudent({setStudents}) {
+function AddStudent() {
+
+  const { setStudents } = useOutletContext();
 
   const [newStudent, setNewStudent] = useState({
     studentName: "",

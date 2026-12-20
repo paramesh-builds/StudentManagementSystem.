@@ -5,9 +5,11 @@ import { useEffect, useRef } from 'react';
 import StudentTable from '../Component/ReusableComponents/StudentTable'
 import MajorDistribution from '../Component/DashBoard/MajorDistribution';
 import QuickActions from '../Component/Dashboard/QuickActions';
+import { useOutletContext } from 'react-router-dom';
 // import images
 
-function Home({students}) {
+function Home() {
+  const { students } = useOutletContext();
   const carouselRef = useRef(null);
 
     useEffect(() => {

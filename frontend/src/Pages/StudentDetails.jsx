@@ -1,10 +1,11 @@
 import React from 'react';
 import { useParams } from 'react-router-dom';
 import { useNavigate } from 'react-router-dom';
-
+import { useOutletContext } from 'react-router-dom';
 import './StudentDetails.css';
 
-function StudentDetails({students} ) {
+function StudentDetails() {
+    const { students} = useOutletContext();
     const navigate  = useNavigate();
     const { sid } = useParams();
 

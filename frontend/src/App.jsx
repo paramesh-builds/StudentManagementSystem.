@@ -1,64 +1,41 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
-import { getAllStudents } from './Services/studentServices'
 import Home from './Pages/Home'
 import Navbar from './Component/Navbar/Navbar'
 import Students from './Pages/Students'
 import AddStudent from './Pages/AddStudent'
 import StudentDetails from './Pages/StudentDetails'
 import EditStudent from './Pages/EditStudent'
-import useFecth from './Hooks/useFetch'
-
+import Login from './Pages/Login'
+import Register from './Pages/Register'
+import ProtectedRoute from './Routes/ProtectedRoute'
+import ProtectedLayout from './Routes/ProtectedLayout'
 
 function App() {
-  const {
-        data: students,
-        setData: setStudents,
-        loading,
-        error,
-        refetch
-    } = useFecth(getAllStudents);
-
-
-   // Use API data as students
-    // if (!loading && !error && students.length === 0) {
-    //     setStudents(data);
-    // }
-
-    if (loading) {
-        return (
-          <div className='text-center'>
-            {/* //spinner */}
-            <div className='spinner-border text-primary' role='status'>
-               <span className='visually-hidden'>
-                 Loading...
-               </span>
-            </div>
-            <p className="mt-2">Loading students...</p>
-          </div>
-        )
-    }
-
-    if (error !== "") {
-        return (
-          <div className='alert alert-danger mt-4' role='alert'>
-            <h4 className="alert-heading">Unable to load students!</h4>
-            <p>{error}</p>
-          </div>
-        )
-    }
     
   return (
     <>
-      <Navbar/>
        <div className='container mt-4'>
         <Routes>
-          <Route path='/' element={<Navigate to='/home' replace />} />
+          {/* Public Routers  */}
+          <Route path='/' element={<Login/>}></Route>
+          <Route path='/register' element={<Register/>}></Route>
+          <Route path='/login' element={<Login/>}></Route>
 
-          <Route path='/home'  element={<Home students={students}/>} ></Route>
-          <Route path='/students' element={<Students students={students} setStudents={setStudents}/>}></Route>
-          <Route path='/students/:sid' element={<StudentDetails students={students} refetch={refetch} />}></Route>
-          <Route path='/add-student' element={<AddStudent students={students} setStudents={setStudents}/>}></Route>
-          <Route path='/students/edit/:sid' element={<EditStudent students={students} setStudents={setStudents}/>}></Route>
+          {/* Protected Routes */}
+          <Route element={<ProtectedRoute/>}>      
+            <Route element={<ProtectedLayout/>}>
+            {/* User */}
+              <Route path='/home'  element={<Home/>} ></Route>
+              <Route path='/students' element={<Students/>}></Route>
+              <Route path='/students/:sid' element={<StudentDetails/>}></Route>
+
+              {/* ADMIN */}
+              <Route element={<ProtectedRoute allowedRoles={["ADMIN"]}/>}>
+                <Route path='/add-student' element={<AddStudent/>}></Route>
+                <Route path='/students/edit/:sid' element={<EditStudent/>}></Route>
+              </Route>
+            </Route>
+          </Route>
 
           <Route path='*' element={<h2>404 - Page Not Found</h2>} />
         </Routes>

@@ -1,10 +1,26 @@
 import API_BASE_URL from "./api";
 
 
+function getAuthHeaders(includeJson =false){
+    const token = localStorage.getItem("token");
+
+    const headers = {
+        Authorization : `Bearer ${token}` 
+    }
+
+    if(includeJson){
+        headers["Content-Type"] = "application/json";
+    }
+
+    return headers;
+}
+
+
 async function handleResponse(response){
     const data = response.status === 204
                  ? null
                  : await response.json();
+
     if(!response.ok){
         throw new Error(data?.message || "Something went wrong");
     }
@@ -12,12 +28,16 @@ async function handleResponse(response){
 }
 // GET: Fetch all students
 export async function getAllStudents(){
-    const response = await fetch(`${API_BASE_URL}/students`);
+    const response = await fetch(`${API_BASE_URL}/students`,{
+        headers: getAuthHeaders()
+    });
     return handleResponse(response);
 }
 // GET: Fetch student by ID
 export async function getStudentById(studentId) {
-    const response = await fetch(`${API_BASE_URL}/students/${studentId}`);
+    const response = await fetch(`${API_BASE_URL}/students/${studentId}`,{
+        headers:getAuthHeaders()
+    });
     return handleResponse(response);
 }
 
@@ -25,9 +45,7 @@ export async function getStudentById(studentId) {
 export async function addStudent(student) {
     const response = await fetch(`${API_BASE_URL}/students`, {
         method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
+        headers: getAuthHeaders(true),
         body: JSON.stringify(student)
     });
     return handleResponse(response);
@@ -37,9 +55,7 @@ export async function addStudent(student) {
 export async function updateStudent(studentId, student) {
     const response = await fetch(`${API_BASE_URL}/students/${studentId}`, {
         method: "PUT",
-        headers: {
-            "Content-Type": "application/json"
-        },
+        headers: getAuthHeaders(true),
         body: JSON.stringify(student)
     });
     return handleResponse(response);
@@ -48,6 +64,7 @@ export async function updateStudent(studentId, student) {
 // DELETE: Delete student
 export async function deleteStudent(studentId) {
     const response = await fetch(`${API_BASE_URL}/students/${studentId}`, {
+        headers:getAuthHeaders(),
         method: "DELETE"
     });
    return handleResponse(response);

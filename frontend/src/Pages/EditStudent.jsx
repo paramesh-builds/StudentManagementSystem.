@@ -3,9 +3,11 @@ import { useNavigate, useParams } from "react-router-dom";
 import { updateStudent as updatedStudentAPI} from '../Services/studentServices';
 import ErrorAlert from '../Component/ReusableComponents/ErrorAlert';
 import LoadingSpinner from '../Component/ReusableComponents/LoadingSpinner';
+import { useOutletContext } from 'react-router-dom';
 
 
-function EditStudent({students,setStudents}) {
+function EditStudent(){
+    const { students,setStudents } = useOutletContext();
     const navigate = useNavigate();
     const {sid}=useParams();
     const selectedStudent = students.find(s => String(s.studentId) === sid);
