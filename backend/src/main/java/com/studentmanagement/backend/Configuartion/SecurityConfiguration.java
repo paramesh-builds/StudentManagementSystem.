@@ -33,6 +33,12 @@ public class SecurityConfiguration {
     private final JwtFilter jwtFilter;
 
     private final SpaCsrfTokenRequestHandler csrfhandler;
+    @Value("${app.cookie.secure:false}")
+    private boolean secureCookie;
+
+    @Value("${app.cookie.same-site:Lax}")
+    private String cookieSameSite;
+
     @Value("${app.cors.allowed-origin}")
     private String frontendOrigin;
 
@@ -40,6 +46,19 @@ public class SecurityConfiguration {
         this.jwtFilter = jwtFilter;
         this.csrfhandler = csrfhandler;
     }
+
+    private CookieCsrfTokenRepository csrfTokenRepository() {
+        CookieCsrfTokenRepository repository =
+                CookieCsrfTokenRepository.withHttpOnlyFalse();
+
+        repository.setCookieCustomizer(cookie -> cookie
+                .sameSite(cookieSameSite)
+                .secure(secureCookie)
+        );
+
+        return repository;
+    }
+
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity , OAuth2SuccessHandler oAuth2SuccessHandler) throws  Exception{
@@ -51,7 +70,7 @@ public class SecurityConfiguration {
 //        } // instead of doing this you go with the lamda experssion
         return httpSecurity
                 .csrf( csrf -> csrf
-                        .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
+                        .csrfTokenRepository(csrfTokenRepository())
                         .csrfTokenRequestHandler(
                                 csrfhandler
                         )
