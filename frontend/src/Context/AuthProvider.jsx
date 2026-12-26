@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { AuthContext } from "./AuthContext";
 import API_BASE_URL from "../Services/api";
-import { getCsrfToken } from "../Services/csrfService";
+import { getCsrfToken, setCsrfToken } from "../Services/csrfService";
 
 function AuthProvider({children}) {
 
@@ -19,6 +19,10 @@ function AuthProvider({children}) {
         if(!response.ok){
             throw new Error("Failed to initialize CSRF token");
         }
+
+        const data = response.json();
+
+        setCsrfToken(data.token);
     }
 
    async function login() {

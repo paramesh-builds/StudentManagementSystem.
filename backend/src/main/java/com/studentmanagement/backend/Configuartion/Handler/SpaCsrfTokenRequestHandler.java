@@ -26,7 +26,10 @@ public class SpaCsrfTokenRequestHandler implements CsrfTokenRequestHandler {
         this.xor.handle(request, response, csrfToken);
 
         // Force deferred token loading
-        csrfToken.get();
+        CsrfToken rawToken = csrfToken.get();
+
+        // Make the raw token available to the CSRF controller
+        request.setAttribute("csrfTokenForClient", rawToken.getToken());
     }
 
     @Override
