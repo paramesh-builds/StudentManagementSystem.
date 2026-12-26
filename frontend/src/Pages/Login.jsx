@@ -1,4 +1,5 @@
-import React, { useState , useSearchParams} from 'react'
+import React, { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { authLogin } from '../Services/authSerivce';
 import  {useAuth}  from '../Context/useAuth';
 import { useNavigate } from 'react-router-dom';
