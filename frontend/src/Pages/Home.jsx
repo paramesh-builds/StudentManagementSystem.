@@ -2,9 +2,9 @@ import React from 'react'
 import { Carousel } from 'bootstrap/dist/js/bootstrap.bundle.min';
 import { useEffect, useRef } from 'react';
 import StudentTable from '../Component/ReusableComponents/StudentTable'
-import DashboardStats from '../Component/DashBoard/DashboardStats';
-import MajorDistribution from '../Component/DashBoard/MajorDistribution';
-import QuickActions from '../Component/DashBoard/QuickActions';
+import DashboardStats from '../Component/Dashboard/DashboardStats';
+import MajorDistribution from '../Component/Dashboard/MajorDistribution';
+import QuickActions from '../Component/Dashboard/QuickActions';
 import { useOutletContext } from 'react-router-dom';
 // import images
 
