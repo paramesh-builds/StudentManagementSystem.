@@ -1,13 +1,13 @@
-import React, { useEffect } from 'react'
-
 import API_BASE_URL from './api';
-import { data } from 'react-router-dom';
+import { getCsrfToken } from './csrfService';
 
 export async function authRegister(userData) {
   const response = await fetch(`${API_BASE_URL}/register`,{
       method :"POST",
+      credentials: "include",
       headers:{
-        "Content-Type": "application/json"
+        "Content-Type": "application/json",
+        "X-XSRF-TOKEN": getCsrfToken()
       },
       body : JSON.stringify(userData)
     })
@@ -25,19 +25,20 @@ export async function authRegister(userData) {
 export async function authLogin(userData) {
   const response = await fetch(`${API_BASE_URL}/login`,{
       method :"POST",
+      credentials: "include",
       headers:{
-        "Content-Type": "application/json"
+        "Content-Type": "application/json",
+        "X-XSRF-TOKEN": getCsrfToken()
       },
       body : JSON.stringify(userData)
     })
-
     
-
     if(!response.ok){
       const errorData  =  await response.json();
       throw new Error(errorData.message || "Login failed");
     }
-    const token = await response.text();
-    return token; // like "Registration Success"
+
+    const message = await response.text();
+    return message;
 }
 

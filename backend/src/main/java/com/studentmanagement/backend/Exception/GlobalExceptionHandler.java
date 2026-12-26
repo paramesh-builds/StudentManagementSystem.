@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
+import org.springframework.security.core.AuthenticationException;
 import java.time.LocalDateTime;
 import java.util.HashMap;
 
@@ -123,7 +124,7 @@ public class GlobalExceptionHandler {
 //    uniqueness violation in a DataIntegrityViolationException
     @ExceptionHandler(DataIntegrityViolationException.class)
     public  ResponseEntity<ApiError> handleDataIntegrityViolationException(HttpServletRequest httprequest){
-        String errormessage = "Email is already registered , please use another Email";
+        String errormessage = "This information already exists. Please use different details.";
         ApiError apiError = new ApiError(
                 LocalDateTime.now(),
                 HttpStatus.CONFLICT.value(),
@@ -166,6 +167,21 @@ public class GlobalExceptionHandler {
                 apiError,
                 HttpStatus.UNAUTHORIZED
         );
+    }
+
+    @ExceptionHandler(AuthenticationException.class)
+    public ResponseEntity<ApiError> handleAuthenticationException(
+            HttpServletRequest request) {
+
+        ApiError apiError = new ApiError(
+                LocalDateTime.now(),
+                HttpStatus.UNAUTHORIZED.value(),
+                HttpStatus.UNAUTHORIZED.getReasonPhrase(),
+                "Authentication failed",
+                request.getRequestURI()
+        );
+
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(apiError);
     }
 
 }

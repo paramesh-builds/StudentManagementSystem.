@@ -2,7 +2,6 @@ import React, { useState } from 'react'
 import { Link ,useNavigate} from 'react-router-dom';
 import { authRegister } from '../Services/authSerivce';
 import ErrorAlert from '../Component/ReusableComponents/ErrorAlert';
-import LoadingSpinner from '../Component/ReusableComponents/LoadingSpinner';
 
 function Register() {
   const navigate = useNavigate();

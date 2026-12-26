@@ -2,7 +2,6 @@ package com.studentmanagement.backend.Exception;
 
 
 import java.time.LocalDateTime;
-import java.util.Date;
 
 public class ApiError {
     // it is our goal return to frontend to handle errors consitent

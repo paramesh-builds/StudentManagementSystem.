@@ -1,20 +1,21 @@
 import API_BASE_URL from "./api";
+import { getCsrfToken } from "./csrfService";
 
 
-function getAuthHeaders(includeJson =false){
-    const token = localStorage.getItem("token");
+function getHeaders(includeJson =false , includeCsrf = false){
 
-    const headers = {
-        Authorization : `Bearer ${token}` 
-    }
+    const headers ={};
 
     if(includeJson){
         headers["Content-Type"] = "application/json";
     }
 
+    if (includeCsrf) {
+        headers["X-XSRF-TOKEN"] = getCsrfToken();
+    }
+
     return headers;
 }
-
 
 async function handleResponse(response){
     const data = response.status === 204
@@ -29,14 +30,16 @@ async function handleResponse(response){
 // GET: Fetch all students
 export async function getAllStudents(){
     const response = await fetch(`${API_BASE_URL}/students`,{
-        headers: getAuthHeaders()
+        headers: getHeaders(),
+        credentials: "include",
     });
     return handleResponse(response);
 }
 // GET: Fetch student by ID
 export async function getStudentById(studentId) {
     const response = await fetch(`${API_BASE_URL}/students/${studentId}`,{
-        headers:getAuthHeaders()
+        credentials: "include",
+        headers:getHeaders()
     });
     return handleResponse(response);
 }
@@ -44,9 +47,10 @@ export async function getStudentById(studentId) {
 // POST: Add student
 export async function addStudent(student) {
     const response = await fetch(`${API_BASE_URL}/students`, {
+        credentials: "include",
         method: "POST",
-        headers: getAuthHeaders(true),
-        body: JSON.stringify(student)
+        headers: getHeaders(true ,true),
+        body: JSON.stringify(student),
     });
     return handleResponse(response);
 }
@@ -54,9 +58,10 @@ export async function addStudent(student) {
 // PUT: Update student
 export async function updateStudent(studentId, student) {
     const response = await fetch(`${API_BASE_URL}/students/${studentId}`, {
+        credentials: "include",
         method: "PUT",
-        headers: getAuthHeaders(true),
-        body: JSON.stringify(student)
+        headers: getHeaders(true , true ),
+        body: JSON.stringify(student),
     });
     return handleResponse(response);
 }
@@ -64,8 +69,9 @@ export async function updateStudent(studentId, student) {
 // DELETE: Delete student
 export async function deleteStudent(studentId) {
     const response = await fetch(`${API_BASE_URL}/students/${studentId}`, {
-        headers:getAuthHeaders(),
-        method: "DELETE"
+        credentials: "include",
+        headers:getHeaders(false,true),
+        method: "DELETE",
     });
    return handleResponse(response);
     //     return await response.json(); this not correct

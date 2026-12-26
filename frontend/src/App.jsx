@@ -1,6 +1,5 @@
-import { Navigate, Route, Routes } from 'react-router-dom'
+import { Route, Routes } from 'react-router-dom'
 import Home from './Pages/Home'
-import Navbar from './Component/Navbar/Navbar'
 import Students from './Pages/Students'
 import AddStudent from './Pages/AddStudent'
 import StudentDetails from './Pages/StudentDetails'

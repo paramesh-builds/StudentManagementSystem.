@@ -1,20 +1,31 @@
-import React, { useState } from 'react'
+import React, { useState , useSearchParams} from 'react'
 import { authLogin } from '../Services/authSerivce';
 import  {useAuth}  from '../Context/useAuth';
 import { useNavigate } from 'react-router-dom';
 import { Link } from 'react-router-dom';
 import ErrorAlert from '../Component/ReusableComponents/ErrorAlert';
+import API_BASE_URL from '../Services/api';
+
 
 function Login() {
+  const BACKEND_URL = API_BASE_URL.replace(/\/api\/?$/, "");
   const navigate = useNavigate()
   const { login } = useAuth();
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  
+  const [searchParams] = useSearchParams();
+
   const  [formData , setFormData] = useState({
     username : "",
     password : ""
   });
+  const oauthError = searchParams.get("oauthError");
+
+  React.useEffect(() => {
+    if (oauthError === "account_not_available") {
+        setError("This Google account cannot be used. It may already be registered with a local account.");
+    }
+}, [oauthError]);
 
   function handleChange(e){
     setFormData(
@@ -28,9 +39,14 @@ function Login() {
     setLoading(true);
     setError("");
     try{
-      const token = await authLogin(formData);
-      login(token);
-      navigate('/home');
+      await authLogin(formData);
+      const authenticated = await login();
+
+      if (!authenticated) {
+          throw new Error("Unable to establish authentication");
+      }
+
+      navigate("/home");
     }
     catch(error){
       setError(error.message);
@@ -41,7 +57,7 @@ function Login() {
   }
 
   return (
-    <div className='conatiner mt-5'>
+    <div className='container mt-5'>
         <div className="row mx-2 justify-content-center align-items-center">
           <div className='col-md-8 col-lg-4'>
             <div className='card shadow'>
@@ -55,11 +71,11 @@ function Login() {
                     <label htmlFor="username" className='form-label'>
                       Username
                     </label>
-                    <input type="text" 
-                           id='username' 
-                           name='username' 
+                    <input type="text"
+                           id='username'
+                           name='username'
                            className='form-control'
-                           value={formData.username} 
+                           value={formData.username}
                            onChange={handleChange}
                            required
                            />
@@ -68,11 +84,11 @@ function Login() {
                     <label htmlFor="password" className='form-label'>
                       Password
                     </label>
-                    <input type="password" 
-                           id='password' 
-                           name='password' 
-                           className='form-control' 
-                           value={formData.password} 
+                    <input type="password"
+                           id='password'
+                           name='password'
+                           className='form-control'
+                           value={formData.password}
                            onChange={handleChange}
                            required
                            />
@@ -92,6 +108,20 @@ function Login() {
                       Create account
                     </Link>
                   </p>
+                  <div className="text-center my-3">
+                    <span className="text-muted">OR</span>
+                  </div>
+
+                  <button type='button'
+                          className='btn btn-outline-dark w-100 d-flex justify-content-center align-items-center gap-2'
+                          onClick={()=>{
+                            window.location.href =`${BACKEND_URL}/oauth2/authorization/google`
+                          }}
+                   >
+                    <span className="fw-bold text-primary fs-5">G</span>
+                    Sign in with Google
+                  </button>
+
                 </form>
               </div>
             </div>

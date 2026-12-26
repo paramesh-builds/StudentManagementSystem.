@@ -12,6 +12,7 @@ import javax.crypto.SecretKey;
 import java.io.IOException;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.Map;
 import java.util.function.Function;
 
 @Service
@@ -21,14 +22,18 @@ public class JwtSerivce {
     @Value("${jwt.secret}")
     private String secretKey;
 
-    HashMap<String , Object> claims = new HashMap<>();
 
     private static final long JWT_EXPIRATION = 60 * 60 * 1000;
 
-    public String genrateToken(String username , String role){
+    public String genrateToken(String username , String role , Integer tokenVersion){
+
+        Map<String, Object> claims = new HashMap<>();
+
+        claims.put("role", role);
+        claims.put("tokenVersion", tokenVersion);
 
         return Jwts.builder()
-                .claim("role",role)
+                .claims(claims)
                 .subject(username)
                 .issuedAt(new Date(System.currentTimeMillis()))
                 .expiration(new Date(System.currentTimeMillis() + JWT_EXPIRATION))
@@ -66,7 +71,8 @@ public class JwtSerivce {
     }
 
 
-    private Date extractExpiration(String token) {
-        return extractClaims(token , Claims::getExpiration);
+    public Integer extractTokenVersion(String token) {
+        return extractClaims(token,
+                claims -> claims.get("tokenVersion", Integer.class));
     }
 }
