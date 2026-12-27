@@ -1,23 +1,32 @@
+
+import API_BASE_URL from "./api";
+
 let csrfToken = null;
 
 export function setCsrfToken(token) {
-    csrfToken = token;
+    csrfToken = token || null;
 }
-export function getCsrfToken(){
-    // First use the token received from the backend
-    if (csrfToken) {
+
+export function clearCsrfToken() {
+    csrfToken = null;
+}
+
+export function fetchCsrfToken() {
+    return fetch(`${API_BASE_URL}/csrf`, {
+        credentials: "include",
+        cache: "no-store"
+    }).then(async (response) => {
+        if (!response.ok) {
+            throw new Error("Failed to initialize CSRF token");
+        }
+
+        const data = await response.json();
+
+        if (!data?.token) {
+            throw new Error("CSRF token missing from response");
+        }
+
+        setCsrfToken(data.token);
         return csrfToken;
-    }
-
-    // Fallback for local development
-    const cookies = document.cookie.split(";");
-    const csrfCookie = cookies.find( cookie =>
-        cookie.trim().startsWith("XSRF-TOKEN=")
-    )
-
-    //decocde the spaces like %20 and back to _ space
-    // XSRF-TOKEN=ABC123
-    return csrfCookie
-           ? decodeURIComponent(csrfCookie.split("=")[1])
-           : null
+    });
 }
