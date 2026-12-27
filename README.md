@@ -26,32 +26,35 @@ It allows users to add, view, update, delete, search, filter, and sort student r
 
 ## Application Screenshots
 
-### 1. Dashboard
+### 1. Login
 
-The dashboard provides an overview of the student management system, displaying total students, average GPA, major distribution, and recently added student records.
+Users can sign in with their account or choose to register or sign in with Google.
+
+![Login](screenshots/0-Login_Page.png)
+
+### 2. Dashboard
 
 ![Dashboard](screenshots/1-Dashboard.png)
 
-### 2. Students List
+### 3. Students List
 
 Displays all student records in a structured table. Users can search by name, email, or major, filter by major, sort by name or GPA, and navigate through paginated results. View, Edit, and Delete actions are also available.
 
 ![Students List](screenshots/2-Students_List.png)
 
-### 3. Add Student
+### 4. Add Student
 
 Allows users to register new students by entering their name, email address, major, and GPA. Form validation helps ensure that submitted information is valid.
 
 ![Add Student](screenshots/3-Add_Student.png)
 
-### 4. Student Details
+### 5. Student Details
 
 Displays an individual student's profile, including their student ID, email address, major, and GPA.
 
 ![Student Details](screenshots/4-Student_Details_Page.png)
 
-
-### 5.Student Management System Architecture
+### 6. Student Management System Architecture
 ![Student Management System Architecture](screenshots/architecture.png)
 
 ---
@@ -164,10 +167,12 @@ Student-Management-System/
 │   └── pom.xml
 │
 ├── screenshots/
+│   ├── 0-Login_Page.png
 │   ├── 1-Dashboard.png
 │   ├── 2-Students_List.png
 │   ├── 3-Add_Student.png
-│   └── 4-Student_Details_Page.png
+│   ├── 4-Student_Details_Page.png
+│   └── architecture.png
 │
 └── README.md
 ```
@@ -183,22 +188,30 @@ The application uses MySQL to store student information.
 Execute the following SQL command in MySQL:
 
 ```sql
-CREATE DATABASE studentmanagement;
+CREATE DATABASE studentmanagment;
 ```
 
-### Configure Environment Variables
+### Configure Environment
 
-Create a `.env` file inside the `backend` folder:
+Copy `backend/.env.example` to `backend/.env` and update its values for your local setup. The environment variable names used by `application.properties` are:
 
 ```properties
-DB_URL=jdbc:mysql://localhost:3306/studentmanagement
+DB_URL=jdbc:mysql://localhost:3306/studentmanagment
 DB_USERNAME=your_username
 DB_PASSWORD=your_password
+JWT_SECRET=replace_with_a_strong_base64_secret
+GOOGLE_CLIENT_SECRET=replace_with_google_client_secret
+COOKIE_SECURE=false
+COOKIE_SAME_SITE=Lax
+FRONTEND_URL=http://localhost:5173
+DB_DDL_AUTO=validate
+DB_SHOW_SQL=false
+DB_FORMAT_SQL=false
 ```
 
-The backend loads these environment properties through Spring Boot configuration.
+`DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `JWT_SECRET`, and `GOOGLE_CLIENT_SECRET` must be set. Replace the sample credentials and secrets with your own values; do not commit them. The `.env` file is ignored by Git. Keep it private and do not upload it to GitHub.
 
-**Important:** Never upload your actual `.env` file or database credentials to GitHub.
+For production, set `COOKIE_SECURE=true`, configure `COOKIE_SAME_SITE` as appropriate for your deployment, and set `FRONTEND_URL` to the deployed frontend origin.
 
 ---
 
@@ -216,15 +229,15 @@ Make sure the following software is installed:
 ### 1. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/paramesh-builds/StudentManagementSystem..git Student-Management-System
 cd Student-Management-System
 ```
 
 ### 2. Configure the Database
 
-Create the `studentmanagement` database in MySQL.
+Create the `studentmanagment` database in MySQL.
 
-Create the `backend/.env` file and provide your database credentials as described above.
+Copy `backend/.env.example` to `backend/.env` and provide your local configuration as described above.
 
 ### 3. Run the Backend
 
