@@ -20,7 +20,7 @@ function AuthProvider({children}) {
             throw new Error("Failed to initialize CSRF token");
         }
 
-        const data = response.json();
+        const data = await response.json();
 
         setCsrfToken(data.token);
     }
